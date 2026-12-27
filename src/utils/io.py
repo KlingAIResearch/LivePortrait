@@ -7,6 +7,7 @@ import pickle
 import cv2; cv2.setNumThreads(0); cv2.ocl.setUseOpenCL(False)
 
 from .helper import mkdir, suffix
+from .template_pickle import load_template
 
 
 def load_image_rgb(image_path: str):
@@ -98,7 +99,7 @@ def load(fp):
     if suffix_ == "npy":
         return np.load(fp)
     elif suffix_ == "pkl":
-        return pickle.load(open(fp, "rb"))
+        return load_template(fp)
     else:
         raise Exception(f"Unknown type: {suffix}")
 
